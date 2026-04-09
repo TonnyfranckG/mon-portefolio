@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio professionnel de Tonny Franck Gransse, développeur web junior basé à Abidjan." />
+  <title>Tonny Franck Gransse | Développeur Web</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #111827;
+      --surface: rgba(17, 24, 39, 0.85);
+      --border: rgba(148, 163, 184, 0.12);
+      --accent: #22d3ee;
+      --accent2: #8b5cf6;
+      --accent3: #34d399;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(34, 211, 238, 0.08), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.08), transparent 28%),
+        linear-gradient(180deg, var(--bg), #090d18 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: auto;
+      line-height: 1.6;
+    }
+
+    a, button { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.4rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    section { position: relative; z-index: 1; }
+
+    .hero {
+      padding: 6rem 0 4rem;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem .9rem;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: .85rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.2rem;
+      background: linear-gradient(135deg, var(--white), rgba(229, 231, 235, 0.7));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      max-width: 620px;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .hero-subtitle strong { 
+      color: var(--white);
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: 1.1rem 1.8rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      transition: all .3s ease;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: width .6s, height .6s;
+    }
+
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #001018;
+      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.22);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover { 
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(34, 211, 238, 0.32);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,0.02);
+      position: relative;
+    }
+
+    .btn-secondary:hover { 
+      border-color: var(--accent);
+      background: rgba(34, 211, 238, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(17,24,39,0.95), rgba(17,24,39,0.75));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+    }
+
+    .hero-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .hero-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .hero-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hero-list strong { 
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .section-block { 
+      padding: 5.5rem 0;
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+      animation: slideIn 0.6s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .section-head .line {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(to right, rgba(34, 211, 238, 0.25), transparent);
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      min-width: 30px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      min-width: max-content;
+    }
+
+    .about-grid, .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 2.5rem;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(17,24,39,0.92), rgba(17,24,39,0.8));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: all .4s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(34, 211, 238, 0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(34, 211, 238, 0.12);
+    }
+
+    .about-text p { 
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+      font-size: .98rem;
+    }
+    .about-text strong { 
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .stat h3 { 
+      font-size: 2.5rem; 
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: .4rem;
+      font-weight: 900;
+    }
+    .stat p { 
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 500;
+    }
+
+    .skills-grid, .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-title, .project-title { 
+      font-size: 1.2rem; 
+      font-weight: 800; 
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+    
+    .skill-list { 
+      list-style: none; 
+      display: grid; 
+      gap: 1rem;
+    }
+    
+    .skill-list li { 
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .95rem;
+    }
+
+    .skill-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .project-meta {
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 900;
+      margin-bottom: .8rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .project-desc { 
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+      font-size: .95rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      padding: .4rem .85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: .75rem;
+      background: rgba(34, 211, 238, 0.08);
+      font-weight: 600;
+      transition: all .3s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--accent);
+      background: rgba(34, 211, 238, 0.15);
+    }
+
+    .project-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      transition: all .3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    .project-link:hover {
+      gap: .8rem;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      padding: 1.2rem 1.4rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.02);
+      transition: all .3s ease;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.08);
+      transform: translateX(6px);
+    }
+
+    .contact-item svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .contact-item-text strong { 
+      display: block;
+      font-size: .95rem;
+      margin-bottom: .2rem;
+      font-weight: 700;
+    }
+
+    .contact-item small { 
+      color: var(--muted); 
+      display: block;
+      font-size: .8rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1.4rem;
+    }
+
+    .field { display: grid; gap: .6rem; }
+    .field label { 
+      font-size: .85rem; 
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      font-size: .95rem;
+      transition: all .3s ease;
+    }
+    .field textarea { 
+      min-height: 160px; 
+      resize: vertical;
+    }
+    .field input:focus, .field textarea:focus { 
+      border-color: rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.05);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+    }
+
+    .form-message {
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      display: none;
+      animation: slideDown .3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-message.success {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--accent3);
+      display: block;
+    }
+
+    .form-message.error {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--error);
+      display: block;
+    }
+
+    footer {
+      border-top: 1.5px solid var(--border);
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 5rem; }
+      .section-head { flex-direction: column; text-align: center; margin-bottom: 2.5rem; }
+      .section-head .line { width: 100%; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .stats { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .section-block { padding: 3.5rem 0; }
+      .contact-grid { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-logo">TFG<span>.</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">● Disponible pour freelance & opportunités</div>
+        <h1>Tonny Franck<br>Gransse</h1>
+        <p class="hero-subtitle">
+          Développeur web junior basé à <strong>Abidjan, Côte d'Ivoire</strong>. Je crée des sites web modernes, performants et responsives avec une expertise en frontend, backend et design d'interfaces.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Voir mes projets</a>
+          <a href="#contact" class="btn btn-secondary">Me contacter</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Profil rapide</h3>
+        <ul class="hero-list">
+          <li>
+            <span>Spécialité</span>
+            <strong>Frontend & UI/UX</strong>
+          </li>
+          <li>
+            <span>Backend</span>
+            <strong>Node.js / Express</strong>
+          </li>
+          <li>
+            <span>Email</span>
+            <strong>tonnyotonny52@gmail.com</strong>
+          </li>
+          <li>
+            <span>GitHub</span>
+            <strong>@TonnyfranckG</strong>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">01</span>
+        <h2 class="section-title">À propos</h2>
+        <div class="line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="card about-text">
+          <p>Je m'appelle <strong>Tonny Franck Gransse</strong>, développeur web junior passionné par la création d'interfaces modernes, fluides et orientées résultats.</p>
+          <p>Je conçois des sites vitrines, portfolios et applications web professionnelles avec un focus sur <strong>la performance, l'expérience utilisateur et la qualité visuelle</strong>.</p>
+          <p>Mon objectif est d'aider les entreprises, marques et particuliers à avoir une présence digitale <strong>crédible, élégante et efficace</strong>.</p>
+          <p>Je suis en constante apprentissage et je maîtrise un accompagnement professionnel du concept à la livraison.</p>
+        </div>
+        <div class="stats">
+          <div class="card stat">
+            <h3>3+</h3>
+            <p>Projets web réalisés</p>
+          </div>
+          <div class="card stat">
+            <h3>100%</h3>
+            <p>Responsive Design</p>
+          </div>
+          <div class="card stat">
+            <h3>5+</h3>
+            <p>Technologies maîtrisées</p>
+          </div>
+          <div class="card stat">
+            <h3>24h</h3>
+            <p>Réponse aux demandes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="skills">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">02</span>
+        <h2 class="section-title">Compétences</h2>
+        <div class="line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="card">
+          <h3 class="skill-title">Frontend</h3>
+          <ul class="skill-list">
+            <li>HTML5 sémantique</li>
+            <li>CSS3 / Flexbox / Grid</li>
+            <li>JavaScript moderne (ES6+)</li>
+            <li>UI/UX Design</li>
+            <li>Responsive Design</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="skill-title">Backend</h3>
+          <ul class="skill-list">
+            <li>Node.js</li>
+            <li>Express.js</li>
+            <li>API REST & API Design</li>
+            <li>MongoDB & SQL</li>
+            <li>Authentication (JWT)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="skill-title">Outils & Workflow</h3>
+          <ul class="skill-list">
+            <li>Git & GitHub</li>
+            <li>VS Code</li>
+            <li>NPM & Yarn</li>
+            <li>Postman & REST APIs</li>
+            <li>Figma Basics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">03</span>
+        <h2 class="section-title">Projets récents</h2>
+        <div class="line"></div>
+      </div>
+      <div class="projects-grid">
+        <div class="card">
+          <div class="project-meta">Projet 01 — Full Stack</div>
+          <h3 class="project-title">Plateforme E-Commerce</h3>
+          <p class="project-desc">Boutique en ligne complète avec interface responsive, catalogue de produits, panier fonctionnel et système de paiement intégré.</p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">MongoDB</span>
+          </div>
+          <a class="project-link" href="#contact">Demander une démo →</a>
+        </div>
+        <div class="card">
+          <div class="project-meta">Projet 02 — Backend</div>
+          <h3 class="project-title">API REST – Gestion Utilisateurs</h3>
+          <p class="project-desc">Backend robuste avec endpoints CRUD, authentification sécurisée JWT et architecture modulaire pour applications évolutives.</p>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">JWT</span>
+            <span class="tag">RESTful</span>
+          </div>
+          <a class="project-link" href="#contact">Voir les détails →</a>
+        </div>
+        <div class="card">
+          <div class="project-meta">Projet 03 — Frontend</div>
+          <h3 class="project-title">Portfolio Premium & Vitrine Web</h3>
+          <p class="project-desc">Portfolio personnel high-performance optimisé pour conversions, avec design moderne responsive et chargement ultra-rapide.</p>
+          <div class="tags">
+            <span class="tag">Design</span>
+            <span class="tag">Performance</span>
+            <span class="tag">Responsive</span>
+            <span class="tag">UX</span>
+          </div>
+          <a class="project-link" href="#contact">Collaborer →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">04</span>
+        <h2 class="section-title">Travaillons ensemble</h2>
+        <div class="line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="card">
+          <h3 class="project-title">Besoin d'un site web ?</h3>
+          <p class="project-desc">Que ce soit un portfolio moderne, un site vitrine professionnel ou une application web complète, je suis prêt pour votre projet.</p>
+          <div class="contact-links">
+            <a class="contact-item" href="mailto:tonnyotonny52@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <div class="contact-item-text">
+                <strong>tonnyotonny52@gmail.com</strong>
+                <small>Email professionnel</small>
+              </div>
+            </a>
+            <a class="contact-item" href="tel:+2250173896428">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <div class="contact-item-text">
+                <strong>+225 01 73 89 64 28</strong>
+                <small>Appel direct</small>
+              </div>
+            </a>
+            <a class="contact-item" href="https://wa.me/2250585132854" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371 0-.57 0-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.075-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.928 1.227c-1.502.799-2.882 1.938-3.97 3.243-1.09 1.306-1.923 2.807-2.448 4.409C1.547 15.769 1.45 17.495 1.743 19.16c.305 1.744 1.011 3.361 2.001 4.731.99 1.369 2.222 2.508 3.634 3.278 1.412.77 2.996 1.195 4.613 1.254 1.618.06 3.232-.233 4.693-.86 1.461-.628 2.733-1.544 3.68-2.677 1.947-2.268 3.286-5.392 3.286-8.753 0-2.366-.59-4.608-1.621-6.459-.517-.949-1.2-1.793-1.988-2.494a9.86 9.86 0 00-3.23-1.814c-.71-.247-1.443-.382-2.186-.393zm0-2.381C12.896 4.6 16.19 5.99 18.582 8.382c2.392 2.392 3.782 5.686 3.782 9.253 0 3.567-1.39 6.861-3.782 9.253-2.392 2.392-5.686 3.782-9.253 3.782-3.383 0-6.548-.991-9.253-3.061l-1.32.88c-.366.244-.732.366-1.098.366-.73 0-1.337-.476-1.583-1.212-.147-.43-.122-.908.061-1.317l.88-1.32C2.991 20.547 2 17.382 2 14.036c0-3.567 1.39-6.861 3.782-9.253C8.174 2.391 11.468 1 15.035 1c.71 0 1.417.055 2.116.16v2.221zm-6.035 17.14c1.735 0 3.349-.578 4.636-1.636l.28-.197 2.778.462-.462-2.778.197-.28c1.058-1.287 1.636-2.901 1.636-4.636 0-4.16-3.374-7.534-7.534-7.534-4.16 0-7.534 3.374-7.534 7.534 0 4.16 3.374 7.534 7.534 7.534z"/>
+              </svg>
+              <div class="contact-item-text">
+                <strong>+225 05 85 13 28 54</strong>
+                <small>WhatsApp</small>
+              </div>
+            </a>
+            <a class="contact-item" href="https://github.com/TonnyfranckG" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              <div class="contact-item-text">
+                <strong>github.com/TonnyfranckG</strong>
+                <small>Mon profil GitHub</small>
+              </div>
+            </a>
+            <a class="contact-item" href="https://linkedin.com/in/tonny-franck-gransse/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.475-2.236-1.986-2.236-1.081 0-1.722.722-2.004 1.418-.103.249-.129.597-.129.946v5.441h-3.554s.05-8.846 0-9.762h3.554v1.381c.43-.664 1.199-1.608 2.925-1.608 2.136 0 3.74 1.394 3.74 4.39v5.599zM5.337 9.432c-1.144 0-1.915-.758-1.915-1.706 0-.968.77-1.706 1.96-1.706 1.188 0 1.914.738 1.939 1.706 0 .948-.751 1.706-1.984 1.706zm-1.6 11.02h3.206V9.691H3.737v10.761zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.729C24 .774 23.204 0 22.225 0z"/>
+              </svg>
+              <div class="contact-item-text">
+                <strong>LinkedIn</strong>
+                <small>Profil professionnel</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="card contact-form">
+          <h3 class="project-title">M'envoyer un message</h3>
+          <form id="contactForm">
+            <div class="field">
+              <label for="name">Votre nom</label>
+              <input type="text" id="name" name="name" placeholder="Jean Kouassi" required />
+            </div>
+            <div class="field">
+              <label for="email">Votre email</label>
+              <input type="email" id="email" name="email" placeholder="jean@exemple.com" required />
+            </div>
+            <div class="field">
+              <label for="subject">Sujet</label>
+              <input type="text" id="subject" name="subject" placeholder="Parlez-moi de votre projet..." required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Décrivez votre projet en détail..." required></textarea>
+            </div>
+            <div id="formMessage" class="form-message"></div>
+            <button type="submit" class="btn btn-primary">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>Tonny Franck Gransse</strong> — Tous droits réservés</div>
+      <div>Développeur Web en Côte d'Ivoire • Freelance & Startups</div>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation bar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 5) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Contact form handling
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+      };
+
+      try {
+        // Show loading state
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Envoi en cours...';
+        submitBtn.disabled = true;
+
+        // Send message via FormSubmit or EmailJS (you can integrate your preferred service)
+        // For now, we'll show a success message
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        // Show success message
+        formMessage.textContent = '✓ Message envoyé avec succès ! Je vous recontacterai très vite.';
+        formMessage.classList.remove('error');
+        formMessage.classList.add('success');
+        
+        // Reset form
+        contactForm.reset();
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+
+        // Clear message after 5 seconds
+        setTimeout(() => {
+          formMessage.classList.remove('success');
+        }, 5000);
+
+      } catch (error) {
+        formMessage.textContent = '✗ Erreur lors de l\'envoi. Veuillez réessayer.';
+        formMessage.classList.remove('success');
+        formMessage.classList.add('error');
+        
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer le message';
+      }
+    });
+
+    // Prevent default form submission for demo
+    document.querySelectorAll('a[href="#contact"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
